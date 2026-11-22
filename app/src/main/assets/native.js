@@ -4,6 +4,26 @@
 (function () {
   if (window.__eluruNative || !window.Android) return;
   window.__eluruNative = 1;
+
+  // The restaurant and customer pages install a service worker that keeps an OLD copy of the pages
+  // inside the app (that is why orders showed in the browser but not here). Remove it and the saved copies.
+  try {
+    if (navigator.serviceWorker) {
+      var hadCtl = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister(); }));
+      }).then(function () {
+        return window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0;
+      }).then(function () {
+        var last = 0;
+        try { last = +sessionStorage.getItem('__eluruSWreload') || 0; } catch (e) {}
+        if (hadCtl && Date.now() - last > 15000) {
+          try { sessionStorage.setItem('__eluruSWreload', String(Date.now())); } catch (e) {}
+          location.reload();
+        }
+      }).catch(function () {});
+    }
+  } catch (e) {}
   var A = window.Android, ROLE = A.role();
   var G = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var cache = null;
