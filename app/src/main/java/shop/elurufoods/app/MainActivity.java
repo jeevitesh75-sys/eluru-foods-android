@@ -60,6 +60,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCb;
     private GeolocationPermissions.Callback geoCb;
     private String geoOrigin;
+    private long pausedAt = 0;
+    private boolean googleBusy = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -122,11 +124,18 @@ public class MainActivity extends Activity {
         visible = true;
         RingService.stop(this);   // opening the app stops the alarm
         web.onResume();
+        // After the app sat in the background, the page's live order connection is stale: reload so new orders show at once
+        if (pausedAt > 0 && !googleBusy && System.currentTimeMillis() - pausedAt > 20000) {
+            String u = web.getUrl();
+            if (u != null && u.startsWith("http")) web.reload();
+        }
+        pausedAt = 0;
     }
 
     @Override
     protected void onPause() {
         visible = false;
+        pausedAt = System.currentTimeMillis();
         web.onPause();
         super.onPause();
     }
@@ -286,11 +295,13 @@ public class MainActivity extends Activity {
     }
 
     private void googleResult(String token, String err) {
+        googleBusy = false;
         js("window.__eluruGoogle&&window.__eluruGoogle(" + (token == null ? "null" : JSONObject.quote(token)) + ","
                 + (err == null ? "null" : JSONObject.quote(err)) + ")");
     }
 
     private void doGoogle() {
+        googleBusy = true;
         int id = getResources().getIdentifier("default_web_client_id", "string", getPackageName());
         if (id == 0) {
             googleResult(null, "Google login is not set up in this app yet (google-services.json missing).");
