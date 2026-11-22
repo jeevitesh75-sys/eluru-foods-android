@@ -1,0 +1,122 @@
+{
+  "project_info": {
+    "project_number": "12744604798",
+    "firebase_url": "https://food-delivery-app-97300-default-rtdb.firebaseio.com",
+    "project_id": "food-delivery-app-97300",
+    "storage_bucket": "food-delivery-app-97300.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12744604798:android:941b9b5e9c023c9718ec2f",
+        "android_client_info": {
+          "package_name": "shop.elurufoods.customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12744604798-lrjeqvd4jf0igt0p7dmd9npfs4pqpagb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "shop.elurufoods.customer",
+            "certificate_hash": "c00d64a735db4eb5669a6ecbe8b0eab9decaa1dd"
+          }
+        },
+        {
+          "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxb0rh2f9WKjCgfAZAb5UoTPP3t7jTOYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12744604798:android:5ef7391880da4a8d18ec2f",
+        "android_client_info": {
+          "package_name": "shop.elurufoods.delivery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12744604798-2hgheue4i5g75lpr7fe7f4a0smbv5fhk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "shop.elurufoods.delivery",
+            "certificate_hash": "c00d64a735db4eb5669a6ecbe8b0eab9decaa1dd"
+          }
+        },
+        {
+          "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxb0rh2f9WKjCgfAZAb5UoTPP3t7jTOYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12744604798:android:75035fc7f581e4ad18ec2f",
+        "android_client_info": {
+          "package_name": "shop.elurufoods.restaurant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12744604798-k6e880of1ur7p4cq1r8evbguu0n8samc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "shop.elurufoods.restaurant",
+            "certificate_hash": "c00d64a735db4eb5669a6ecbe8b0eab9decaa1dd"
+          }
+        },
+        {
+          "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxb0rh2f9WKjCgfAZAb5UoTPP3t7jTOYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

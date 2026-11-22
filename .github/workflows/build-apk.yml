@@ -1,0 +1,49 @@
+name: Build APKs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Check google-services.json
+        run: |
+          if [ -f app/google-services.json ]; then echo "google-services.json found"; else echo "::warning::app/google-services.json is missing. Apps will open the website but alerts and Google login will NOT work. See README step 1."; fi
+
+      - name: Build the three APKs
+        run: gradle assembleCustomerDebug assembleRestaurantDebug assembleDeliveryDebug --no-daemon --stacktrace
+
+      - name: Collect APKs
+        run: |
+          cp app/build/outputs/apk/customer/debug/app-customer-debug.apk EluruFoods-Customer.apk
+          cp app/build/outputs/apk/restaurant/debug/app-restaurant-debug.apk EluruFoods-Restaurant.apk
+          cp app/build/outputs/apk/delivery/debug/app-delivery-debug.apk EluruFoods-Delivery.apk
+
+      - name: Publish as a GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest EluruFoods-Customer.apk EluruFoods-Restaurant.apk EluruFoods-Delivery.apk --title "Eluru Foods APKs" --notes "Latest build. Download the app you need and install it."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EluruFoods-apks
+          path: "*.apk"
