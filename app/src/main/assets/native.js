@@ -27,10 +27,17 @@
   }
 
   // ---- Google login ----
-  function busy(on) { var b = document.querySelector('.login-btn'); if (b) b.classList[on ? 'add' : 'remove']('loading'); }
+  function busy(on) { var b = document.querySelector('#loginBtn, .login-btn'); if (b) b.classList[on ? 'add' : 'remove']('loading'); }
   function login() { busy(true); A.googleSignIn(); }
   // lock it, so the page cannot put the popup version back after we set this
   Object.defineProperty(window, 'googleLogin', { configurable: true, get: function () { return login; }, set: function () {} });
+  // The delivery login page attaches its popup login with button.onclick (not googleLogin).
+  // Catch the tap first (capture phase) on every login button so the phone login always wins.
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#loginBtn, .login-btn');
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation(); login();
+  }, true);
 
   window.__eluruGoogle = async function (token, err) {
     if (err || !token) {
@@ -41,6 +48,10 @@
     try {
       var s = await load(true);
       var r = await s.a.signInWithCredential(s.auth, s.a.GoogleAuthProvider.credential(token));
+      // the delivery pages read this copy of the user
+      if (location.pathname.indexOf('/delivery/') === 0) {
+        try { localStorage.setItem('deliveryUser', JSON.stringify({ uid: r.user.uid, name: r.user.displayName, email: r.user.email, photo: r.user.photoURL })); } catch (e) {}
+      }
       // the customer login page keeps a copy of the user and creates the profile
       if (location.pathname === '/login.html') {
         try { localStorage.setItem('user', JSON.stringify(r.user)); } catch (e) {}
