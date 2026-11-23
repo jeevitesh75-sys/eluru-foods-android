@@ -25,6 +25,7 @@
     }
   } catch (e) {}
   var A = window.Android, ROLE = A.role();
+  if (ROLE === 'admin') return;   // admin logs in with email + password: no Google override, no push registration
   var G = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var cache = null;
 

@@ -61,6 +61,14 @@ android {
             buildConfigField 'String', 'ROLE', '"delivery"'
             buildConfigField 'boolean', 'RINGS', 'true'
         }
+        admin {
+            dimension 'panel'
+            applicationId 'shop.elurufoods.admin'
+            resValue 'string', 'app_name', 'Eluru Admin'
+            buildConfigField 'String', 'START_URL', '"https://www.elurufoods.shop/admin/login.html"'
+            buildConfigField 'String', 'ROLE', '"admin"'
+            buildConfigField 'boolean', 'RINGS', 'false'
+        }
     }
 
     compileOptions {

@@ -30,18 +30,27 @@ jobs:
       - name: Build the three APKs
         run: gradle assembleCustomerDebug assembleRestaurantDebug assembleDeliveryDebug --no-daemon --stacktrace
 
+      - name: Build the admin APK
+        continue-on-error: true
+        run: |
+          if [ -f app/google-services.json ] && ! grep -q "shop.elurufoods.admin" app/google-services.json; then
+            echo "::warning::google-services.json has no shop.elurufoods.admin app. Add it in Firebase and download the file again."
+          fi
+          gradle assembleAdminDebug --no-daemon --stacktrace
+
       - name: Collect APKs
         run: |
           cp app/build/outputs/apk/customer/debug/app-customer-debug.apk EluruFoods-Customer.apk
           cp app/build/outputs/apk/restaurant/debug/app-restaurant-debug.apk EluruFoods-Restaurant.apk
           cp app/build/outputs/apk/delivery/debug/app-delivery-debug.apk EluruFoods-Delivery.apk
+          if [ -f app/build/outputs/apk/admin/debug/app-admin-debug.apk ]; then cp app/build/outputs/apk/admin/debug/app-admin-debug.apk EluruFoods-Admin.apk; fi
 
       - name: Publish as a GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest EluruFoods-Customer.apk EluruFoods-Restaurant.apk EluruFoods-Delivery.apk --title "Eluru Foods APKs" --notes "Latest build. Download the app you need and install it."
+          gh release create latest EluruFoods-*.apk --title "Eluru Foods APKs" --notes "Latest build. Download the app you need and install it."
 
       - uses: actions/upload-artifact@v4
         with:
