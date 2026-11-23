@@ -8,6 +8,43 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:12744604798:android:cf88fa2c6f99fad118ec2f",
+        "android_client_info": {
+          "package_name": "shop.elurufoods.admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12744604798-ciqb025qomt9vhno5bt23am3ok3u5a7n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "shop.elurufoods.admin",
+            "certificate_hash": "c00d64a735db4eb5669a6ecbe8b0eab9decaa1dd"
+          }
+        },
+        {
+          "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxb0rh2f9WKjCgfAZAb5UoTPP3t7jTOYs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12744604798-8ii2vvu3u7n2tg5ladhh5tcf2c24trci.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:12744604798:android:941b9b5e9c023c9718ec2f",
         "android_client_info": {
           "package_name": "shop.elurufoods.customer"
