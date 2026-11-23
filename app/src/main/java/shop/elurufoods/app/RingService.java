@@ -110,20 +110,29 @@ public class RingService extends Service {
             am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0);
         } catch (Exception ignored) { }
 
-        try {
-            Uri uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
-            if (uri == null) uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
-            player = new MediaPlayer();
-            player.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build());
-            player.setDataSource(this, uri);
-            player.setLooping(true);
-            player.prepare();
-            player.start();
-        } catch (Exception e) {
-            player = null;
+        // Plays the Eluru alert sound (res/raw/alert_alarm.wav); falls back to the phone alarm tone if that fails
+        for (int attempt = 0; attempt < 2 && player == null; attempt++) {
+            try {
+                Uri uri;
+                if (attempt == 0) {
+                    uri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.alert_alarm);
+                } else {
+                    uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+                    if (uri == null) uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+                }
+                MediaPlayer p = new MediaPlayer();
+                p.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build());
+                p.setDataSource(this, uri);
+                p.setLooping(true);
+                p.prepare();
+                p.start();
+                player = p;
+            } catch (Exception e) {
+                player = null;
+            }
         }
 
         try {
