@@ -62,6 +62,7 @@ public class MainActivity extends Activity {
     private String geoOrigin;
     private long pausedAt = 0;
     private boolean googleBusy = false;
+    private boolean pickerBusy = false;   // photo picker is open: do not reload the page when we come back
 
     @Override
     protected void onCreate(Bundle b) {
@@ -125,11 +126,12 @@ public class MainActivity extends Activity {
         RingService.stop(this);   // opening the app stops the alarm
         web.onResume();
         // After the app sat in the background, the page's live order connection is stale: reload so new orders show at once
-        if (pausedAt > 0 && !googleBusy && System.currentTimeMillis() - pausedAt > 20000) {
+        if (pausedAt > 0 && !googleBusy && !pickerBusy && System.currentTimeMillis() - pausedAt > 20000) {
             String u = web.getUrl();
             if (u != null && u.startsWith("http")) web.reload();
         }
         pausedAt = 0;
+        pickerBusy = false;
     }
 
     @Override
@@ -262,10 +264,12 @@ public class MainActivity extends Activity {
         public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
             if (fileCb != null) fileCb.onReceiveValue(null);
             fileCb = cb;
+            pickerBusy = true;
             try {
                 startActivityForResult(p.createIntent(), REQ_FILE);
             } catch (Exception e) {
                 fileCb = null;
+                pickerBusy = false;
                 return false;
             }
             return true;
