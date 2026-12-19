@@ -217,6 +217,9 @@ public class MainActivity extends Activity {
             if (sch.equals("http") || sch.equals("https")) {
                 if (host.endsWith("elurufoods.shop") || host.endsWith("firebaseapp.com")
                         || host.endsWith("gstatic.com") || host.endsWith("googleapis.com")) return false;
+                // PayConfirm pay page (free tunnel or your own domain): stay inside the app
+                if (host.endsWith("trycloudflare.com")
+                        || (sch.equals("https") && u.getPath() != null && u.getPath().startsWith("/pay/"))) return false;
             }
             openExternal(u);   // tel:, whatsapp, maps, upi, other websites
             return true;
